@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>線形代数アトラス — ベクトル・行列・固有値・SVDを直感と数式で網羅する学習サイト</title>
+  <meta
+    name="description"
+    content="ベクトル・線形写像・掃き出し法・行列式・抽象ベクトル空間・4つの基本部分空間・直交射影・最小二乗法・固有値と対角化・スペクトル定理・特異値分解（SVD）・ジョルダン標準形・AI/PCA応用まで全12章と5つの動く数学実験室で網羅的に学べるWebサイト。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="線形代数アトラス — Linear Algebra Atlas" />
+  <meta
+    property="og:description"
+    content="全12章の体系的カリキュラム、2D線形変換・掃き出し法・3×3分解・最小二乗法＆PCA・SVD画像圧縮の5つの動く実験室、実戦クイズ20問＆用語辞典48語で線形代数を網羅。"
+  />
+  <meta property="og:url" content="https://pg-darksan.github.io/linear-algebra/" />
+  <link rel="canonical" href="https://pg-darksan.github.io/linear-algebra/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Fonts: Shippori Mincho (Editorial Display), Noto Sans JP (Body), JetBrains Mono (Math/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- KaTeX for publication-grade mathematical formulas -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./math-engine.js"></script>
+  <script defer src="./data.js"></script>
+  <script defer src="./labs.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="線形代数アトラス トップへ">
+        <img class="brand-mark" src="./favicon.svg" width="32" height="32" alt="" />
+        <span class="brand-text">
+          <span class="brand-title">線形代数アトラス</span>
+          <span class="brand-sub">Linear Algebra Atlas</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="#curriculum">全12章カリキュラム</a>
+        <a class="nav-link" href="#labs">動く実験室</a>
+        <a class="nav-link" href="#reference">定理・分解マップ</a>
+        <a class="nav-link" href="#quiz-glossary">クイズ・辞典</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-visitor-chip" id="header-visitor-chip" title="サイト累計来客数">
+          <svg class="vc-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="vc-label">来客</span>
+          <span class="vc-value mono" id="header-visitor-count">...</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="open-search-btn" aria-label="サイト内を検索">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="kbd-hint">/</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="カラーテーマを切替">
+          <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="メニューを開く" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">COMPREHENSIVE LINEAR ALGEBRA COMPENDIUM</p>
+          <h1 class="hero-title">空間が動く。<br />線形代数が、一本の線でつながる。</h1>
+          <p class="hero-lead">
+            ベクトルと行列の幾何学的直感から、掃き出し法・行列式・抽象ベクトル空間・4つの基本部分空間・直交射影と最小二乗法・固有値とスペクトル定理・特異値分解（SVD）・ジョルダン標準形、そして機械学習や量子力学への応用まで。数式と動く実験室で網羅的に体系化しました。
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#curriculum">第1章から体系的に学ぶ</a>
+            <a class="btn btn-secondary" href="#labs">動く実験室を触ってみる</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <span class="hero-metric-num">12章</span>
+              <span class="hero-metric-label">基礎〜SVD・AI応用</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-num">5ラボ</span>
+              <span class="hero-metric-label">リアルタイム数学実験室</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-num">20問</span>
+              <span class="hero-metric-label">難易度別・解説付き演習</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-num">48語</span>
+              <span class="hero-metric-label">数式付き用語辞典</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Geometric Transformation Preview -->
+        <div class="hero-stage" aria-label="2D線形変換リアルタイムプレビュー">
+          <div class="hero-stage-header">
+            <span class="hero-stage-title">LIVE TRANSFORM · A : ℝ² → ℝ²</span>
+            <span class="hero-stage-det" id="hero-det-badge">det(A) = 1.76</span>
+          </div>
+          <div class="hero-canvas-wrap">
+            <canvas id="hero-canvas" width="560" height="385" aria-label="行列による基底ベクトルと単位円・単位正方形の変形グラフ"></canvas>
+          </div>
+          <div class="hero-stage-presets" role="group" aria-label="変換プリセット">
+            <button type="button" class="preset-pill is-active" data-hero-preset="stretch">対称伸縮</button>
+            <button type="button" class="preset-pill" data-hero-preset="rotate">60° 回転</button>
+            <button type="button" class="preset-pill" data-hero-preset="shear">せん断</button>
+            <button type="button" class="preset-pill" data-hero-preset="reflect">鏡映 (反転)</button>
+            <button type="button" class="preset-pill" data-hero-preset="singular">特異 (det=0)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Comprehensive 12-Chapter Curriculum -->
+    <section class="section" id="curriculum">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">CURRICULUM · STAGE I – IV</p>
+            <h2 class="section-title">全12章 体系カリキュラム</h2>
+            <p class="section-desc">
+              大学初年次の基礎から大学院・データサイエンスの実践理論までを4ステージに整理。各章に「直感イメージ・厳密な定義と定理・具体的計算例・つまずきポイント」を備えています。
+            </p>
+          </div>
+
+          <div class="progress-bar-card" aria-label="学習進捗">
+            <span class="progress-label">学習進捗</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="curriculum-progress-fill"></div>
+            </div>
+            <span class="progress-value" id="curriculum-progress-val">0 / 12 章</span>
+          </div>
+        </div>
+
+        <div class="stage-tabs" role="tablist" aria-label="学習ステージ絞り込み">
+          <button type="button" class="stage-tab is-active" data-stage-filter="all">全12章</button>
+          <button type="button" class="stage-tab" data-stage-filter="1">Stage I · 基礎と幾何 (1–3)</button>
+          <button type="button" class="stage-tab" data-stage-filter="2">Stage II · 行列式と抽象構造 (4–6)</button>
+          <button type="button" class="stage-tab" data-stage-filter="3">Stage III · 直交・固有値・標準形 (7–9)</button>
+          <button type="button" class="stage-tab" data-stage-filter="4">Stage IV · SVD・ジョルダン・現代応用 (10–12)</button>
+        </div>
+
+        <div class="chapter-grid" id="chapter-grid"></div>
+
+        <!-- Detailed Chapter Study Sheet -->
+        <article class="chapter-reader" id="chapter-reader" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- Sponsor Banner 1: HisatorNotebook (PR) -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner">
+          <div class="sponsor-logo-wrap">
+            <img class="sponsor-logo" src="./assets/hisator-logo.png" width="68" height="68" alt="HisatorNotebook 公式アイコン" decoding="async" />
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">線形代数の定理マップ・PDF教科書・講義動画・資格対策を、1つのアプリに。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・ノート・PDF直接ペン書き込み・広告なしの集中動画学習・3大AI連携（ChatGPT / Gemini / Claude）と317資格試験対策を統合したオールインワン・ワークスペース。数学の証明整理や統計検定・大学院入試・研究ノートの体系化に最適です。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ ＆ 全体図ミニマップ</li>
+              <li>PDF直接書き込み / Office / Markdown</li>
+              <li>広告なし集中動画プレイヤー</li>
+              <li>3大AI ＆ 317資格試験対策</li>
+              <li>2分割・4画面分割ワークスペース</li>
+            </ul>
+          </div>
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Section 2: 5 Interactive Mathematical Laboratories -->
+    <section class="section section-alt" id="labs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">INTERACTIVE MATHEMATICAL LABORATORIES</p>
+            <h2 class="section-title">動く線形代数実験室（全5ラボ）</h2>
+            <p class="section-desc">
+              基底ベクトルを直接ドラッグし、掃き出し法を正確な分数で1手ずつ進め、データ点を打ち込んで最小二乗射影とPCA主成分軸を確認し、自分の描いた図形をSVDで低ランク圧縮できます。
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-tabs" role="tablist" aria-label="実験室を選択">
+          <button type="button" class="lab-tab is-active" data-lab-tab="lab-2d">
+            <span class="lab-tab-num">01</span>2D線形変換＆固有値・SVD
+          </button>
+          <button type="button" class="lab-tab" data-lab-tab="lab-rref">
+            <span class="lab-tab-num">02</span>掃き出し法 (RREF) ステップ計算機
+          </button>
+          <button type="button" class="lab-tab" data-lab-tab="lab-calc3">
+            <span class="lab-tab-num">03</span>3×3 行列分解・総合計算機
+          </button>
+          <button type="button" class="lab-tab" data-lab-tab="lab-ls-pca">
+            <span class="lab-tab-num">04</span>最小二乗法・射影 ＆ PCA
+          </button>
+          <button type="button" class="lab-tab" data-lab-tab="lab-svd">
+            <span class="lab-tab-num">05</span>SVD 低ランク近似・画像圧縮
+          </button>
+        </div>
+
+        <!-- Lab 1: 2D Linear Transformation & Eigen/SVD Studio -->
+        <div class="lab-panel is-active" data-lab-panel="lab-2d">
+          <div class="lab-intro">
+            <div>
+              <h3>Lab 01 · 2D 線形変換 ＆ 固有ベクトル・SVD スタジオ</h3>
+              <p>
+                キャンバス上の青い矢印（$\mathbf{A}\mathbf{e}_1$）や朱色の矢印（$\mathbf{A}\mathbf{e}_2$）を<strong>直接ドラッグ</strong>するか、行列成分を編集してください。単位正方形の面積変化（$\det$）、回転せず伸び縮みする固有方向、単位円が楕円へ移る SVD 主軸を同時に観察できます。
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="lab2d-anim-btn">▶ 変形をアニメーション再生</button>
+          </div>
+
+          <div class="lab-grid-2">
+            <div>
+              <div class="canvas-frame">
+                <canvas id="lab2d-canvas" width="620" height="440" aria-label="インタラクティブ2D線形変換キャンバス"></canvas>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-primary);"></span>Ae₁（第1列・ドラッグ可）</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-warm);"></span>Ae₂（第2列・ドラッグ可）</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-emerald);"></span>単位正方形 (det&gt;0) / 固有方向</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-ochre);"></span>SVD楕円 (σ₁u₁, σ₂u₂)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-stack">
+              <div class="control-card">
+                <div class="control-card-title">変換行列 A = [ Ae₁ , Ae₂ ]</div>
+                <div class="matrix-input-wrap" style="margin-bottom:14px;">
+                  <span class="mono" style="font-weight:700;">A =</span>
+                  <div class="matrix-bracket cols-2">
+                    <input type="number" step="0.1" class="mat-cell col-e1" id="m2-a" value="1.5" aria-label="A11" />
+                    <input type="number" step="0.1" class="mat-cell col-e2" id="m2-b" value="0.6" aria-label="A12" />
+                    <input type="number" step="0.1" class="mat-cell col-e1" id="m2-c" value="0.4" aria-label="A21" />
+                    <input type="number" step="0.1" class="mat-cell col-e2" id="m2-d" value="1.1" aria-label="A22" />
+                  </div>
+                </div>
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <span>補間パラメータ t（I → A）</span>
+                    <strong id="lab2d-t-val">100%</strong>
+                  </div>
+                  <input type="range" id="lab2d-t" min="0" max="1" step="0.01" value="1" />
+                </div>
+                <div class="toggle-list" style="margin-top:10px;">
+                  <label class="toggle-item"><input type="checkbox" id="lab2d-chk-sq" checked />単位正方形 (det)</label>
+                  <label class="toggle-item"><input type="checkbox" id="lab2d-chk-eig" checked />実固有方向</label>
+                  <label class="toggle-item"><input type="checkbox" id="lab2d-chk-svd" />SVD 単位円→楕円</label>
+                  <label class="toggle-item"><input type="checkbox" id="lab2d-chk-vec" />点 (1,1) の移動</label>
+                </div>
+              </div>
+
+              <div class="control-card">
+                <div class="control-card-title">代表行列プリセット</div>
+                <div class="preset-row">
+                  <button type="button" class="preset-pill" data-lab2d-preset="symmetric">対称伸縮</button>
+                  <button type="button" class="preset-pill" data-lab2d-preset="rotation">45° 回転</button>
+                  <button type="button" class="preset-pill" data-lab2d-preset="shear">せん断</button>
+                  <button type="button" class="preset-pill" data-lab2d-preset="reflection">鏡映</button>
+                  <button type="button" class="preset-pill" data-lab2d-preset="projection">直交射影 (特異)</button>
+                  <button type="button" class="preset-pill" data-lab2d-preset="spiral">拡大回転 (複素固有値)</button>
+                  <button type="button" class="preset-pill" data-lab2d-preset="jordan">ジョルダン型</button>
+                </div>
+              </div>
+
+              <div class="readout-grid">
+                <div class="readout-box">
+                  <div class="readout-label">行列式 det(A)（符号付き面積倍率）</div>
+                  <div class="readout-val" id="lab2d-det">—</div>
+                </div>
+                <div class="readout-box">
+                  <div class="readout-label">トレース tr(A) / 階数 rank(A)</div>
+                  <div class="readout-val"><span id="lab2d-trace">—</span> / <span id="lab2d-rank">—</span></div>
+                </div>
+                <div class="readout-box">
+                  <div class="readout-label">固有値 λ₁, λ₂</div>
+                  <div class="readout-val" id="lab2d-eigen">—</div>
+                </div>
+                <div class="readout-box">
+                  <div class="readout-label">特異値 σ₁, σ₂（楕円の半軸長）</div>
+                  <div class="readout-val" id="lab2d-svd">—</div>
+                </div>
+                <div class="readout-box" style="grid-column: 1 / -1;">
+                  <div class="readout-label">逆行列 A⁻¹</div>
+                  <div class="readout-val" id="lab2d-inv">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 2: Step-by-Step RREF Exact Rational Calculator -->
+        <div class="lab-panel" data-lab-panel="lab-rref">
+          <div class="lab-intro">
+            <div>
+              <h3>Lab 02 · 掃き出し法（ガウス・ジョルダン消去法）ステップ計算機</h3>
+              <p>
+                連立一次方程式の拡大係数行列 $[\mathbf{A}\mid\mathbf{b}]$ を<strong>厳密な有理数（分数）演算</strong>で1手ずつ行簡約階段行列（RREF）へ変形します。分数（例: <code>1/2</code>）も直接入力できます。
+              </p>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-pill" data-rref-preset="unique">一意解</button>
+              <button type="button" class="preset-pill" data-rref-preset="infinite">無限解 (自由変数)</button>
+              <button type="button" class="preset-pill" data-rref-preset="inconsistent">解なし (不能)</button>
+              <button type="button" class="preset-pill" data-rref-preset="fractions">分数が出る例</button>
+            </div>
+          </div>
+
+          <div class="rref-layout">
+            <div class="controls-stack">
+              <div class="control-card">
+                <div class="control-card-title">拡大係数行列 [ A | b ] の入力（右端が定数項 b）</div>
+                <div style="display:flex;justify-content:center;padding:6px 0;">
+                  <div class="matrix-bracket cols-4" id="rref-input-grid"></div>
+                </div>
+                <p style="font-size:0.78rem;color:var(--text-muted);text-align:center;margin-top:8px;">
+                  値を変更してフォーカスを外すと即座に全ステップを再計算します。
+                </p>
+              </div>
+
+              <div class="control-card">
+                <div class="control-card-title">階数と一般解（Rouché–Capelli の定理）</div>
+                <div class="mono" id="rref-rank-readout" style="font-size:0.86rem;margin-bottom:10px;color:var(--accent-primary);"></div>
+                <div id="rref-solution-box" style="font-size:0.88rem;line-height:1.65;"></div>
+              </div>
+
+              <div class="control-card">
+                <div class="control-card-title">行基本変形ログ（クリックで任意ステップへ移動）</div>
+                <div class="step-log" id="rref-step-log"></div>
+              </div>
+            </div>
+
+            <div class="rref-matrix-stage">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+                <span class="step-badge" id="rref-op-badge">初期行列</span>
+                <span class="mono" id="rref-step-counter" style="font-size:0.82rem;color:var(--text-muted);">ステップ 0 / 0</span>
+              </div>
+              <p id="rref-op-detail" style="font-size:0.88rem;color:var(--text-secondary);min-height:2.8em;"></p>
+
+              <div class="rref-table-wrap" id="rref-stage-matrix"></div>
+
+              <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="rref-first-btn">⏮ 最初</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="rref-prev-btn">← 前の操作</button>
+                <button type="button" class="btn btn-primary btn-sm" id="rref-next-btn">次の操作 →</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="rref-last-btn">一気に RREF ⏭</button>
+              </div>
+              <div style="display:flex;justify-content:center;gap:16px;margin-top:14px;font-size:0.76rem;color:var(--text-muted);">
+                <span><strong style="color:var(--accent-primary);">青色セル</strong>：確定ピボット</span>
+                <span><strong style="color:var(--accent-ochre);">琥珀色行</strong>：直前に変形された行</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 3: 3x3 Comprehensive Matrix Analyzer & Decomposition Calculator -->
+        <div class="lab-panel" data-lab-panel="lab-calc3">
+          <div class="lab-intro">
+            <div>
+              <h3>Lab 03 · 3×3 行列分解・総合計算機（固有値・QR分解・逆行列・定値性）</h3>
+              <p>
+                任意の $3\times 3$ 実行列について、行列式・トレース・階数・特性多項式・厳密固有値（対称行列では Jacobi 法による正規直交固有ベクトル＆正定値性判定）・逆行列・修正グラム＝シュミットによる QR 分解を一括計算します。
+              </p>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-pill" data-calc3-preset="spd">正定値対称</button>
+              <button type="button" class="preset-pill" data-calc3-preset="indef">不定値対称</button>
+              <button type="button" class="preset-pill" data-calc3-preset="rot3d">3D 60°回転</button>
+              <button type="button" class="preset-pill" data-calc3-preset="singular">ランク落ち</button>
+              <button type="button" class="preset-pill" data-calc3-preset="markov">マルコフ行列</button>
+              <button type="button" class="preset-pill" data-calc3-preset="upper">上三角行列</button>
+            </div>
+          </div>
+
+          <div class="lab-grid-2">
+            <div class="controls-stack">
+              <div class="control-card">
+                <div class="control-card-title">3×3 行列 A の入力</div>
+                <div style="display:flex;justify-content:center;padding:6px 0;">
+                  <div class="matrix-bracket cols-3" id="calc3-input-grid"></div>
+                </div>
+              </div>
+
+              <div class="readout-grid">
+                <div class="readout-box"><div class="readout-label">行列式 det(A)</div><div class="readout-val" id="calc3-det">—</div></div>
+                <div class="readout-box"><div class="readout-label">トレース tr(A)</div><div class="readout-val" id="calc3-trace">—</div></div>
+                <div class="readout-box"><div class="readout-label">階数 rank(A) / nullity</div><div class="readout-val" id="calc3-rank">—</div></div>
+                <div class="readout-box"><div class="readout-label">フロベニウスノルム ‖A‖_F</div><div class="readout-val" id="calc3-norm">—</div></div>
+                <div class="readout-box" style="grid-column:1 / -1;"><div class="readout-label">二次形式の定値性判定</div><div class="readout-val" id="calc3-def">—</div></div>
+                <div class="readout-box" style="grid-column:1 / -1;"><div class="readout-label">特性多項式 det(λI - A) = 0</div><div class="readout-val" id="calc3-charpoly">—</div></div>
+              </div>
+            </div>
+
+            <div class="calc-results-grid">
+              <div class="matrix-result-box" style="grid-column:1 / -1;">
+                <h4>固有値 ＆ 固有ベクトル（スペクトル分解）</h4>
+                <pre class="matrix-pre" id="calc3-eigen-pre"></pre>
+              </div>
+              <div class="matrix-result-box" style="grid-column:1 / -1;">
+                <h4>逆行列 A⁻¹</h4>
+                <pre class="matrix-pre" id="calc3-inv-pre"></pre>
+              </div>
+              <div class="matrix-result-box">
+                <h4>QR分解 · 直交行列 Q</h4>
+                <pre class="matrix-pre" id="calc3-q-pre"></pre>
+              </div>
+              <div class="matrix-result-box">
+                <h4>QR分解 · 上三角行列 R</h4>
+                <pre class="matrix-pre" id="calc3-r-pre"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 4: Least Squares & 2D PCA Interactive Canvas -->
+        <div class="lab-panel" data-lab-panel="lab-ls-pca">
+          <div class="lab-intro">
+            <div>
+              <h3>Lab 04 · 最小二乗法（直交射影）＆ 主成分分析（PCA）実験室</h3>
+              <p>
+                キャンバス上を<strong>クリックしてデータ点を自由に追加</strong>（既存の点をクリックすると削除）できます。「最小二乗法」の垂直残差最小化と、「PCA」の共分散行列の固有ベクトル（分散最大軸・直交射影）の違いを体感してください。
+              </p>
+            </div>
+            <div class="imt-mode-switch" role="group" aria-label="解析モード選択">
+              <button type="button" class="imt-mode-btn is-active" data-lspca-mode="ls">最小二乗法（射影）</button>
+              <button type="button" class="imt-mode-btn" data-lspca-mode="pca">主成分分析（PCA）</button>
+            </div>
+          </div>
+
+          <div class="lab-grid-2">
+            <div class="canvas-frame">
+              <canvas id="lspca-canvas" width="620" height="420" aria-label="最小二乗法とPCAのインタラクティブ散布図"></canvas>
+              <div class="canvas-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-primary);"></span>回帰曲線 / 第1主成分 PC1</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-warm);"></span>垂直残差 eᵢ / 第2主成分 PC2</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-emerald);"></span>PC1への直交射影点</span>
+              </div>
+            </div>
+
+            <div class="controls-stack">
+              <div class="control-card">
+                <div class="control-card-title">解析オプション</div>
+                <div id="lspca-deg-wrap">
+                  <label style="font-size:0.84rem;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                    <span>回帰多項式の次数</span>
+                    <select id="lspca-deg" style="padding:6px 10px;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg-surface);">
+                      <option value="1">1次（直線 y = β₀ + β₁x）</option>
+                      <option value="2">2次（放物線 y = β₀ + β₁x + β₂x²）</option>
+                    </select>
+                  </label>
+                </div>
+                <div id="lspca-pca-wrap" hidden>
+                  <label class="toggle-item">
+                    <input type="checkbox" id="lspca-proj-pc1" checked />
+                    各データ点を第1主成分軸（PC1）へ直交射影して表示
+                  </label>
+                </div>
+              </div>
+
+              <div class="control-card">
+                <div class="control-card-title">データセットプリセット</div>
+                <div class="preset-row" style="margin-bottom:10px;">
+                  <button type="button" class="preset-pill" data-lspca-preset="linear">強い正の相関</button>
+                  <button type="button" class="preset-pill" data-lspca-preset="ellipse">楕円クラウド</button>
+                  <button type="button" class="preset-pill" data-lspca-preset="outlier">外れ値あり</button>
+                  <button type="button" class="preset-pill" data-lspca-preset="parabola">放物線データ</button>
+                </div>
+                <button type="button" class="btn btn-secondary btn-xs" id="lspca-undo-btn">最後の1点を戻す</button>
+              </div>
+
+              <div class="readout-grid" id="lspca-readout"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 5: SVD Low-Rank Approximation & Image Compression -->
+        <div class="lab-panel" data-lab-panel="lab-svd">
+          <div class="lab-intro">
+            <div>
+              <h3>Lab 05 · 特異値分解（SVD）低ランク近似 ＆ 画像圧縮シミュレーター</h3>
+              <p>
+                $32\times 32$ の画像行列をブラウザ内でリアルタイムに $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ へ分解し、上位 $k$ 個の特異値だけで再構成します。左の「元行列」キャンバスは<strong>マウスや指で直接お絵描き</strong>でき（Shift＋ドラッグで消去）、描いた瞬間に SVD が再計算されます。
+              </p>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-pill" data-svd-preset="letterA">文字「A」</button>
+              <button type="button" class="preset-pill" data-svd-preset="ripples">同心円波紋</button>
+              <button type="button" class="preset-pill" data-svd-preset="checker">チェッカー模様</button>
+              <button type="button" class="preset-pill" data-svd-preset="blocks">低ランクブロック</button>
+              <button type="button" class="preset-pill" data-svd-preset="blank">白紙に描く</button>
+            </div>
+          </div>
+
+          <div class="svd-canvases">
+            <div class="svd-canvas-card">
+              <h4>① 元行列 A (32×32 · 描画可)</h4>
+              <canvas id="svd-orig-canvas" width="32" height="32" aria-label="元の32×32画像行列"></canvas>
+            </div>
+            <div class="svd-canvas-card">
+              <h4>② ランク k 近似 Aₖ = ∑ᵢ₌₁ᵏ σᵢ uᵢ vᵢᵀ</h4>
+              <canvas id="svd-approx-canvas" width="32" height="32" aria-label="SVDによるランクk再構成画像"></canvas>
+            </div>
+            <div class="svd-canvas-card">
+              <h4>③ 誤差ヒートマップ |A − Aₖ|</h4>
+              <canvas id="svd-err-canvas" width="32" height="32" aria-label="元画像とランクk近似の誤差マップ"></canvas>
+            </div>
+          </div>
+
+          <div class="control-card" style="margin-bottom:16px;">
+            <div class="slider-row">
+              <div class="slider-label">
+                <span>残す特異値の数（近似ランク k）</span>
+                <strong id="svd-rank-val">ランク k = 4 / 32</strong>
+              </div>
+              <input type="range" id="svd-rank-slider" min="1" max="32" step="1" value="4" />
+            </div>
+          </div>
+
+          <div class="readout-grid" style="grid-template-columns:repeat(4, minmax(0, 1fr));margin-bottom:16px;">
+            <div class="readout-box"><div class="readout-label">保存エネルギー率 ∑σᵢ² / ∑σ²</div><div class="readout-val is-positive" id="svd-energy">—</div></div>
+            <div class="readout-box"><div class="readout-label">必要データ量 k(m+n+1)</div><div class="readout-val" id="svd-params">—</div></div>
+            <div class="readout-box"><div class="readout-label">元データ比（圧縮率）</div><div class="readout-val" id="svd-ratio">—</div></div>
+            <div class="readout-box"><div class="readout-label">第 k 特異値</div><div class="readout-val" id="svd-sigma-k">—</div></div>
+          </div>
+
+          <div class="canvas-frame svd-spectrum-wrap">
+            <canvas id="svd-spectrum-canvas" width="900" height="175" aria-label="特異値スペクトルと累積エネルギー曲線"></canvas>
+            <div class="canvas-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-primary);"></span>採用した上位 k 個の特異値 σᵢ</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-emerald);"></span>累積エネルギー比率（エッカート＝ヤングの定理）</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-warm);"></span>打切りランク k の境界</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Invertible Matrix Theorem, Matrix Decompositions & Pitfalls -->
+    <section class="section" id="reference">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">UNIFIED THEOREM MAP &amp; DECOMPOSITIONS</p>
+            <h2 class="section-title">正則行列の同値定理・行列分解マップ・よくある罠</h2>
+            <p class="section-desc">
+              線形代数の全分野を1つに束ねる「正則行列の12の同値条件」、実務で必須の「7大行列分解」の使い分け、そして試験・実装で陥りやすい6つの罠を一望できます。
+            </p>
+          </div>
+        </div>
+
+        <!-- 12 Equivalent Conditions Toggle Card -->
+        <div class="imt-card" id="imt-card">
+          <div class="imt-header">
+            <div>
+              <h3 style="font-size:1.25rem;margin-bottom:4px;">正則行列の同値定理（Invertible Matrix Theorem · 全12条件）</h3>
+              <p style="font-size:0.88rem;color:var(--text-secondary);">
+                $n\times n$ 正方行列 $\mathbf{A}$ に対し、以下の12命題は<strong>すべて完全に同値</strong>（1つ成り立てば残り11個も自動的に真）です。スイッチで「特異行列（否定側）」も切り替えられます。
+              </p>
+            </div>
+            <div class="imt-mode-switch" role="group" aria-label="正則・特異の切替">
+              <button type="button" class="imt-mode-btn is-active" data-imt-mode="invertible">正則行列 (det ≠ 0)</button>
+              <button type="button" class="imt-mode-btn" data-imt-mode="singular">特異行列 (det = 0)</button>
+            </div>
+          </div>
+          <div class="imt-grid" id="imt-grid"></div>
+        </div>
+
+        <!-- 7 Major Matrix Decompositions Comparison Table -->
+        <h3 style="font-size:1.28rem;margin-bottom:14px;">7大 行列分解・標準形 総合比較表</h3>
+        <div class="table-wrap">
+          <table class="decomp-table">
+            <thead>
+              <tr>
+                <th>分解・標準形</th>
+                <th>数式</th>
+                <th>適用条件</th>
+                <th>幾何学的・構造的意味</th>
+                <th>代表的な応用</th>
+              </tr>
+            </thead>
+            <tbody id="decomp-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- 6 Classic Pitfalls -->
+        <h3 style="font-size:1.28rem;margin-bottom:14px;">線形代数で陥りやすい 6つの罠と反例</h3>
+        <div class="pitfalls-grid" id="pitfalls-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Practice Quiz & Searchable Glossary -->
+    <section class="section section-alt" id="quiz-glossary">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">PRACTICE &amp; LEXICON</p>
+            <h2 class="section-title">実戦演習クイズ（20問）＆ 用語・公式辞典（48語）</h2>
+            <p class="section-desc">
+              基礎・標準・応用（証明の核心）の3段階で理解を定着させる20問の演習と、いつでも即座に引ける数式付き用語辞典です。
+            </p>
+          </div>
+        </div>
+
+        <div class="quiz-glossary-tabs" role="tablist" aria-label="クイズと用語辞典の切替">
+          <button type="button" class="qg-tab is-active" data-qg-tab="quiz">実戦演習クイズ (20問)</button>
+          <button type="button" class="qg-tab" data-qg-tab="glossary">用語・公式辞典 (48語)</button>
+        </div>
+
+        <!-- Quiz Pane -->
+        <div id="pane-quiz">
+          <div class="quiz-shell">
+            <div class="quiz-topbar">
+              <div class="quiz-filters" role="group" aria-label="難易度フィルタ">
+                <button type="button" class="preset-pill is-active" data-quiz-level="all">全20問</button>
+                <button type="button" class="preset-pill" data-quiz-level="basic">基礎 (7問)</button>
+                <button type="button" class="preset-pill" data-quiz-level="standard">標準 (7問)</button>
+                <button type="button" class="preset-pill" data-quiz-level="advanced">応用・証明 (6問)</button>
+              </div>
+              <div class="quiz-score-pill" id="quiz-score-pill">正解 0 / 回答済み 0（全20問）</div>
+            </div>
+            <div id="quiz-body"></div>
+          </div>
+        </div>
+
+        <!-- Glossary Pane -->
+        <div id="pane-glossary" hidden>
+          <div class="glossary-controls">
+            <input
+              type="search"
+              id="glossary-search"
+              class="glossary-search"
+              placeholder="用語・英語名・説明で絞り込み（例：SVD, 固有値, 直交, ランク）"
+              aria-label="用語辞典を検索"
+            />
+            <div class="preset-row" role="group" aria-label="用語カテゴリ">
+              <button type="button" class="preset-pill is-active" data-glossary-cat="all">すべて</button>
+              <button type="button" class="preset-pill" data-glossary-cat="ベクトル・空間">ベクトル・空間</button>
+              <button type="button" class="preset-pill" data-glossary-cat="行列・方程式">行列・方程式</button>
+              <button type="button" class="preset-pill" data-glossary-cat="行列式・写像">行列式・写像</button>
+              <button type="button" class="preset-pill" data-glossary-cat="直交・内積">直交・内積</button>
+              <button type="button" class="preset-pill" data-glossary-cat="固有値・分解">固有値・分解</button>
+              <button type="button" class="preset-pill" data-glossary-cat="発展・応用">発展・応用</button>
+            </div>
+            <span class="mono" id="glossary-count" style="font-size:0.8rem;color:var(--text-muted);">48 / 48 語</span>
+          </div>
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsor Banner 2: Compact PR Strip before Footer -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-left">
+            <img class="sponsor-compact-logo" src="./assets/hisator-logo.png" width="48" height="48" alt="HisatorNotebook" decoding="async" />
+            <div class="sponsor-compact-text">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+                <span class="sponsor-pr-badge">PR · 広告</span>
+                <span style="font-size:0.75rem;color:var(--text-muted);">Windows / Android 対応 · 無料から利用可能</span>
+              </div>
+              <h3>学んだ線形代数を「自分だけの知識マップ」に整理しませんか？ — HisatorNotebook</h3>
+              <p>マインドマップ・PDF直接書き込み・広告なし動画メモ・3大AI・317資格試験対策を1つに統合したオールインワン学習ノート。</p>
+            </div>
+          </div>
+          <a
+            class="btn btn-warm btn-sm"
+            id="ad-bottom-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com を見る ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Site Footer with Live Visitor Counter Showcase -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#top">
+            <img class="brand-mark" src="./favicon.svg" width="32" height="32" alt="" />
+            <span class="brand-text">
+              <span class="brand-title">線形代数アトラス</span>
+              <span class="brand-sub">Linear Algebra Atlas</span>
+            </span>
+          </a>
+          <p>
+            ベクトル・行列・掃き出し法・行列式・抽象ベクトル空間・直交射影・固有値・スペクトル定理・SVD・ジョルダン標準形・現代AI応用までを、数式と動く実験室で網羅的に学べるオープン学習サイトです。
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-links-title">クイックリンク</h3>
+          <ul class="footer-links">
+            <li><a href="#curriculum">全12章カリキュラム</a></li>
+            <li><a href="#labs">動く実験室 (5ラボ)</a></li>
+            <li><a href="#reference">正則行列の同値定理</a></li>
+            <li><a href="#reference">7大行列分解比較表</a></li>
+            <li><a href="#quiz-glossary">実戦演習クイズ 20問</a></li>
+            <li><a href="#quiz-glossary">用語・公式辞典 48語</a></li>
+            <li><a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR) ↗</a></li>
+            <li><a href="https://pg-darksan.github.io/" target="_blank" rel="noopener noreferrer">制作サイト一覧 ↗</a></li>
+          </ul>
+        </div>
+
+        <!-- Visitor Counter Card -->
+        <div class="visitor-card" aria-label="サイト来客数カウンター">
+          <div class="visitor-card-head">
+            <span class="visitor-card-title">来客数カウンター</span>
+            <span class="vc-live-badge">
+              <span class="vc-dot" id="vc-status-dot"></span>
+              <span id="vc-status-note">集計中...</span>
+            </span>
+          </div>
+          <div class="visitor-stats">
+            <div class="visitor-stat-box">
+              <div class="visitor-stat-label">サイト累計来客数</div>
+              <div class="visitor-stat-num" id="footer-visitor-count">...</div>
+            </div>
+            <div class="visitor-stat-box">
+              <div class="visitor-stat-label">あなたの訪問回数</div>
+              <div class="visitor-stat-num" id="personal-visit-count">1</div>
+            </div>
+          </div>
+          <p class="visitor-note">
+            同一ブラウザからのアクセスは1日1回まで全体カウントに加算されます（Abacus API によるリアルタイム集計）。
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 線形代数アトラス (Linear Algebra Atlas) · Built with Pure HTML/CSS/JS &amp; KaTeX</span>
+        <span>Hosted on GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Site-Wide Quick Search Modal -->
+  <div class="modal-backdrop" id="search-modal-backdrop" hidden>
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="サイト内検索">
+      <div class="search-modal-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="search-modal-input"
+          class="search-modal-input"
+          placeholder="章・定理・行列分解・用語を検索（例：固有値, SVD, 掃き出し法, ランク, PCA）"
+          autocomplete="off"
+        />
+        <button type="button" class="btn btn-ghost btn-xs" id="close-search-btn">ESC</button>
+      </div>
+      <div class="search-modal-results" id="search-modal-results"></div>
+    </div>
+  </div>
+</body>
+</html>
