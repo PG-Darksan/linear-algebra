@@ -73,7 +73,7 @@
         {
           name: "線形写像（Linear Map）の定義",
           tex: "T(\\mathbf{u} + \\mathbf{v}) = T(\\mathbf{u}) + T(\\mathbf{v}), \\qquad T(c\\mathbf{u}) = c\\,T(\\mathbf{u})",
-          note: "加法性と斉次性の2条件。有限次元ではあらゆる線形写像 $T: \\mathbb{R}^n \\to \\mathbb{R}^m$ がただ1つの $m \\times n$ 行列 $\\mathbf{A} = [T(\\mathbf{e}_1)\\; \\cdots\\; T(\\mathbf{e}_n)]$ による積 $T(\\mathbf{x})=\\mathbf{A}\\mathbf{x}$ で表現されます。"
+          note: "加法性と斉次性の2条件。有限次元ではあらゆる線形写像 $T: \\mathbb{R}^n \\to \\mathbb{R}^m$ がただ1つの $m \\times n$ 行列 $\\mathbf{A} = [T(\\mathbf{e}_1)\\; \\cdots\\; T(\\mathbf{e}_n)]$ による積 $T(\\mathbf{x})=\\mathbf{A}\\mathbf{x}$ で表現される"
         },
         {
           name: "行列の積＝写像の合成",
@@ -125,7 +125,7 @@
         {
           name: "LU分解（P A = L U）",
           tex: "\\mathbf{P}\\mathbf{A} = \\mathbf{L}\\mathbf{U}",
-          note: "前進消去の倍率を下三角行列 $\\mathbf{L}$ に記録し、残った階段行列を上三角行列 $\\mathbf{U}$ とする分解。右辺 $\\mathbf{b}$ が何通りも変わる大規模計算では、一度LU分解すれば前進・後退代入だけで $O(n^2)$ で解けます。"
+          note: "前進消去の倍率を下三角行列 $\\mathbf{L}$ に記録し、残った階段行列を上三角行列 $\\mathbf{U}$ とする分解。右辺 $\\mathbf{b}$ が何通りも変わる大規模計算では、一度LU分解すれば前進・後退代入だけで $O(n^2)$ で解ける"
         }
       ],
       workedExample: {
@@ -167,7 +167,7 @@
         {
           name: "積の公式と余因子行列による逆行列",
           tex: "\\det(\\mathbf{A}\\mathbf{B}) = \\det(\\mathbf{A})\\det(\\mathbf{B}), \\qquad \\mathbf{A}^{-1} = \\frac{1}{\\det(\\mathbf{A})}\\,\\mathrm{adj}(\\mathbf{A})",
-          note: "変換 $\\mathbf{B}$ で体積が $\\det(\\mathbf{B})$ 倍され、さらに $\\mathbf{A}$ で $\\det(\\mathbf{A})$ 倍されるので合成倍率は積になります。また $\\det(\\mathbf{A}^\\top)=\\det(\\mathbf{A})$、$\\det(c\\mathbf{A})=c^n\\det(\\mathbf{A})$ です。"
+          note: "変換 $\\mathbf{B}$ で体積が $\\det(\\mathbf{B})$ 倍され、さらに $\\mathbf{A}$ で $\\det(\\mathbf{A})$ 倍されるので合成倍率は積になる。また $\\det(\\mathbf{A}^\\top)=\\det(\\mathbf{A})$、$\\det(c\\mathbf{A})=c^n\\det(\\mathbf{A})$"
         }
       ],
       workedExample: {
@@ -199,17 +199,17 @@
         {
           name: "部分空間の判定条件",
           tex: "W \\subseteq V\\text{ が部分空間} \\iff (1)\\;\\mathbf{0}\\in W\\quad (2)\\;\\forall\\mathbf{u},\\mathbf{v}\\in W,\\; c_1,c_2\\in\\mathbb{K}:\\; c_1\\mathbf{u}+c_2\\mathbf{v}\\in W",
-          note: "原点を含み、線形結合で閉じている部分集合。微分方程式の同次解空間や連続関数空間 $C[a,b]$、次数 $n$ 以下の多項式空間 $\\mathcal{P}_n$ などが代表例です。"
+          note: "原点を含み、線形結合で閉じている部分集合。微分方程式の同次解空間や連続関数空間 $C[a,b]$、次数 $n$ 以下の多項式空間 $\\mathcal{P}_n$ などが代表例"
         },
         {
           name: "基底と次元の一意性（Steinitz の交換補題）",
           tex: "\\mathcal{B} = \\{\\mathbf{b}_1, \\dots, \\mathbf{b}_n\\}\\text{ が基底} \\iff \\text{一次独立かつ }\\mathrm{span}(\\mathcal{B}) = V",
-          note: "任意のベクトル $\\mathbf{v}\\in V$ は基底の線形結合として<strong>ただ一通り</strong>に表せます。どの基底を選んでも元の個数 $n = \\dim V$ は常に不変です。"
+          note: "任意のベクトル $\\mathbf{v}\\in V$ は基底の線形結合として<strong>ただ一通り</strong>に表せる。どの基底を選んでも元の個数 $n = \\dim V$ は常に不変"
         },
         {
           name: "基底変換と相似変換",
           tex: "[\\mathbf{v}]_{\\mathcal{E}} = \\mathbf{P}[\\mathbf{v}]_{\\mathcal{B}}, \\qquad [T]_{\\mathcal{B}} = \\mathbf{P}^{-1}[T]_{\\mathcal{E}}\\mathbf{P}",
-          note: "新基底 $\\mathcal{B}$ のベクトルを並べた行列を $\\mathbf{P}$ とするとき、同じ線形変換 $T$ を新基底で見た表現行列は $\\mathbf{P}^{-1}\\mathbf{A}\\mathbf{P}$ になります。行列式・トレース・階数・固有値は相似不変量です。"
+          note: "新基底 $\\mathcal{B}$ のベクトルを並べた行列を $\\mathbf{P}$ とするとき、同じ線形変換 $T$ を新基底で見た表現行列は $\\mathbf{P}^{-1}\\mathbf{A}\\mathbf{P}$ になる。行列式・トレース・階数・固有値は相似不変量"
         }
       ],
       workedExample: {
@@ -241,17 +241,17 @@
         {
           name: "核（Kernel / Null space）と像（Image / Column space）",
           tex: "\\ker(\\mathbf{A}) = \\{\\mathbf{x}\\in\\mathbb{R}^n \\mid \\mathbf{A}\\mathbf{x}=\\mathbf{0}\\}, \\qquad \\mathrm{im}(\\mathbf{A}) = \\{\\mathbf{A}\\mathbf{x} \\mid \\mathbf{x}\\in\\mathbb{R}^n\\}",
-          note: "線形写像が単射であるための必要十分条件は $\\ker(T) = \\{\\mathbf{0}\\}$、全射である条件は $\\mathrm{im}(T) = W$ です。"
+          note: "線形写像が単射であるための必要十分条件は $\\ker(T) = \\{\\mathbf{0}\\}$、全射である条件は $\\mathrm{im}(T) = W$"
         },
         {
           name: "次元定理（Rank–Nullity Theorem）",
           tex: "\\dim(\\mathrm{im}\\,\\mathbf{A}) + \\dim(\\ker\\,\\mathbf{A}) = \\mathrm{rank}(\\mathbf{A}) + \\mathrm{nullity}(\\mathbf{A}) = n",
-          note: "「入力の次元 $n$ ＝ 生き残った次元（rank）＋ 潰れた次元（nullity）」。線形代数の保存則とも言える基本定理です。"
+          note: "「入力の次元 $n$ ＝ 生き残った次元（rank）＋ 潰れた次元（nullity）」。線形代数の保存則とも言える基本定理"
         },
         {
           name: "線形代数の基本定理（4つの基本部分空間と直交補空間）",
           tex: "(\\mathrm{row}\\,\\mathbf{A})^\\perp = \\ker(\\mathbf{A})\\;(\\subset\\mathbb{R}^n), \\qquad (\\mathrm{col}\\,\\mathbf{A})^\\perp = \\ker(\\mathbf{A}^\\top)\\;(\\subset\\mathbb{R}^m)",
-          note: "行空間と列空間はともに次元 $r = \\mathrm{rank}(\\mathbf{A})$、零空間は次元 $n-r$、左零空間は次元 $m-r$ を持ちます。この完全な構造が最小二乗法やSVDの土台になります。"
+          note: "行空間と列空間はともに次元 $r = \\mathrm{rank}(\\mathbf{A})$、零空間は次元 $n-r$、左零空間は次元 $m-r$ を持つ。この完全な構造が最小二乗法やSVDの土台になる"
         }
       ],
       workedExample: {
@@ -288,12 +288,12 @@
         {
           name: "部分空間への直交射影行列",
           tex: "\\mathbf{P} = \\mathbf{A}(\\mathbf{A}^\\top\\mathbf{A})^{-1}\\mathbf{A}^\\top \\quad (\\text{直交基底 }\\mathbf{Q}\\text{ なら }\\mathbf{P}=\\mathbf{Q}\\mathbf{Q}^\\top)",
-          note: "射影行列は対称（$\\mathbf{P}^\\top=\\mathbf{P}$）かつ冪等（$\\mathbf{P}^2=\\mathbf{P}$：2回影を落としても同じ場所）という特徴を持ちます。"
+          note: "射影行列は対称（$\\mathbf{P}^\\top=\\mathbf{P}$）かつ冪等（$\\mathbf{P}^2=\\mathbf{P}$：2回影を落としても同じ場所）という特徴を持つ"
         },
         {
           name: "最小二乗法と正規方程式（Normal Equations）",
           tex: "\\min_{\\mathbf{x}}\\|\\mathbf{b} - \\mathbf{A}\\mathbf{x}\\|_2^2 \\iff \\mathbf{A}^\\top(\\mathbf{b}-\\mathbf{A}\\hat{\\mathbf{x}})=\\mathbf{0} \\iff \\mathbf{A}^\\top\\mathbf{A}\\hat{\\mathbf{x}} = \\mathbf{A}^\\top\\mathbf{b}",
-          note: "残差ベクトル $\\mathbf{e} = \\mathbf{b} - \\mathbf{A}\\hat{\\mathbf{x}}$ が列空間のすべての列と直交すること（$\\mathbf{e} \\in \\ker(\\mathbf{A}^\\top)$）が最小条件です。QR分解を使えば $\\mathbf{R}\\hat{\\mathbf{x}} = \\mathbf{Q}^\\top\\mathbf{b}$ と数値安定に解けます。"
+          note: "残差ベクトル $\\mathbf{e} = \\mathbf{b} - \\mathbf{A}\\hat{\\mathbf{x}}$ が列空間のすべての列と直交すること（$\\mathbf{e} \\in \\ker(\\mathbf{A}^\\top)$）が最小条件。QR分解を使えば $\\mathbf{R}\\hat{\\mathbf{x}} = \\mathbf{Q}^\\top\\mathbf{b}$ と数値安定に解ける"
         }
       ],
       workedExample: {
@@ -325,12 +325,12 @@
         {
           name: "固有値・固有ベクトルと固有方程式",
           tex: "\\mathbf{A}\\mathbf{v} = \\lambda\\mathbf{v}\\;(\\mathbf{v}\\neq\\mathbf{0}) \\iff \\det(\\mathbf{A} - \\lambda\\mathbf{I}) = 0",
-          note: "特性多項式 $p(\\lambda)=\\det(\\mathbf{A}-\\lambda\\mathbf{I})$ の根が固有値。すべての固有値の和はトレース $\\mathrm{tr}(\\mathbf{A})$、積は行列式 $\\det(\\mathbf{A})$ に等しくなります。"
+          note: "特性多項式 $p(\\lambda)=\\det(\\mathbf{A}-\\lambda\\mathbf{I})$ の根が固有値。すべての固有値の和はトレース $\\mathrm{tr}(\\mathbf{A})$、積は行列式 $\\det(\\mathbf{A})$ に等しくなる"
         },
         {
           name: "対角化とべき乗計算",
           tex: "\\mathbf{A} = \\mathbf{P}\\mathbf{D}\\mathbf{P}^{-1} \\implies \\mathbf{A}^k = \\mathbf{P}\\mathbf{D}^k\\mathbf{P}^{-1}",
-          note: "$n$ 次正方行列が対角化可能であるための必要十分条件は、一次独立な固有ベクトルを $n$ 本持つこと（すべての固有値で「幾何的重複度＝代数的重複度」が成り立つこと）。異なる固有値に属する固有ベクトルは必ず一次独立です。"
+          note: "$n$ 次正方行列が対角化可能であるための必要十分条件は、一次独立な固有ベクトルを $n$ 本持つこと（すべての固有値で「幾何的重複度＝代数的重複度」が成り立つこと）。異なる固有値に属する固有ベクトルは必ず一次独立"
         },
         {
           name: "ケーリー＝ハミルトンの定理",
@@ -367,7 +367,7 @@
         {
           name: "スペクトル定理（実対称行列／エルミート行列）",
           tex: "\\mathbf{A}^\\top = \\mathbf{A} \\implies \\mathbf{A} = \\mathbf{Q}\\boldsymbol{\\Lambda}\\mathbf{Q}^\\top = \\sum_{i=1}^{n} \\lambda_i \\mathbf{q}_i \\mathbf{q}_i^\\top \\quad (\\lambda_i \\in \\mathbb{R},\\; \\mathbf{Q}^\\top\\mathbf{Q}=\\mathbf{I})",
-          note: "異なる固有値に対応する固有ベクトルは必ず互いに直交し、重解があっても直交基底が必ず取れます。複素行列では正規行列（$\\mathbf{A}^*\\mathbf{A}=\\mathbf{A}\\mathbf{A}^*$）がユニタリ対角化可能です。"
+          note: "異なる固有値に対応する固有ベクトルは必ず互いに直交し、重解があっても直交基底が必ず取れる。複素行列では正規行列（$\\mathbf{A}^*\\mathbf{A}=\\mathbf{A}\\mathbf{A}^*$）がユニタリ対角化可能だ"
         },
         {
           name: "二次形式と主軸変換",
@@ -377,7 +377,7 @@
         {
           name: "正定値行列の同値条件とレイリー商",
           tex: "\\mathbf{x}^\\top\\mathbf{A}\\mathbf{x} > 0\\;(\\forall\\mathbf{x}\\neq\\mathbf{0}) \\iff \\forall\\lambda_i > 0 \\iff \\text{全首座小行列式} > 0, \\quad \\lambda_{\\min} \\le \\frac{\\mathbf{x}^\\top\\mathbf{A}\\mathbf{x}}{\\mathbf{x}^\\top\\mathbf{x}} \\le \\lambda_{\\max}",
-          note: "正定値対称行列はコレスキー分解 $\\mathbf{A}=\\mathbf{L}\\mathbf{L}^\\top$ が可能で、凸最適化で極小値を与える条件（ヘッセ行列の正定値性）そのものです。"
+          note: "正定値対称行列はコレスキー分解 $\\mathbf{A}=\\mathbf{L}\\mathbf{L}^\\top$ が可能で、凸最適化で極小値を与える条件（ヘッセ行列の正定値性）そのもの"
         }
       ],
       workedExample: {
@@ -409,7 +409,7 @@
         {
           name: "特異値分解（SVD）の存在定理",
           tex: "\\mathbf{A} = \\mathbf{U}\\boldsymbol{\\Sigma}\\mathbf{V}^\\top = \\sum_{i=1}^{r} \\sigma_i \\mathbf{u}_i \\mathbf{v}_i^\\top \\qquad (\\sigma_1 \\ge \\sigma_2 \\ge \\dots \\ge \\sigma_r > 0)",
-          note: "$\\mathbf{U}\\in\\mathbb{R}^{m\\times m},\\; \\mathbf{V}\\in\\mathbb{R}^{n\\times n}$ は直交行列。右特異ベクトル $\\mathbf{v}_i$ は $\\mathbf{A}^\\top\\mathbf{A}$ の固有ベクトル、特異値 $\\sigma_i = \\sqrt{\\lambda_i(\\mathbf{A}^\\top\\mathbf{A})}$ です。非ゼロ特異値の個数が正確に $\\mathrm{rank}(\\mathbf{A})$ と一致します。"
+          note: "$\\mathbf{U}\\in\\mathbb{R}^{m\\times m},\\; \\mathbf{V}\\in\\mathbb{R}^{n\\times n}$ は直交行列。右特異ベクトル $\\mathbf{v}_i$ は $\\mathbf{A}^\\top\\mathbf{A}$ の固有ベクトル、特異値 $\\sigma_i = \\sqrt{\\lambda_i(\\mathbf{A}^\\top\\mathbf{A})}$。非ゼロ特異値の個数が正確に $\\mathrm{rank}(\\mathbf{A})$ と一致する。"
         },
         {
           name: "エッカート＝ヤング＝ミルスキーの定理（最適低ランク近似）",
@@ -419,7 +419,7 @@
         {
           name: "ムーア＝ペンローズ疑似逆行列と条件数",
           tex: "\\mathbf{A}^+ = \\mathbf{V}\\boldsymbol{\\Sigma}^+\\mathbf{U}^\\top, \\qquad \\kappa_2(\\mathbf{A}) = \\frac{\\sigma_{\\max}}{\\sigma_{\\min}}",
-          note: "非ゼロ特異値のみ逆数 $1/\\sigma_i$ をとる疑似逆行列 $\\mathbf{A}^+$ は、正則でない・長方形の連立方程式に対しても最小ノルム最小二乗解 $\\hat{\\mathbf{x}}=\\mathbf{A}^+\\mathbf{b}$ を与えます。条件数 $\\kappa_2$ が大きいと入力の微小誤差が解で大きく増幅されます。"
+          note: "非ゼロ特異値のみ逆数 $1/\\sigma_i$ をとる疑似逆行列 $\\mathbf{A}^+$ は、正則でない・長方形の連立方程式に対しても最小ノルム最小二乗解 $\\hat{\\mathbf{x}}=\\mathbf{A}^+\\mathbf{b}$ を与える。条件数 $\\kappa_2$ が大きいと入力の微小誤差が解で大きく増幅される"
         }
       ],
       workedExample: {
@@ -451,17 +451,17 @@
         {
           name: "ジョルダン標準形（Jordan Normal Form）",
           tex: "J_m(\\lambda) = \\begin{pmatrix} \\lambda & 1 & & 0 \\\\ & \\lambda & \\ddots & \\\\ & & \\ddots & 1 \\\\ 0 & & & \\lambda \\end{pmatrix}, \\qquad \\mathbf{A} = \\mathbf{P}\\,\\mathrm{diag}(J_{m_1}(\\lambda_1), \\dots, J_{m_s}(\\lambda_s))\\mathbf{P}^{-1}",
-          note: "ブロックの並べ替えを除き一意。一般化固有空間 $\\ker(\\mathbf{A}-\\lambda\\mathbf{I})^k$ に基づいて構成され、対角化可能なのはすべてのジョルダン細胞のサイズが 1 のときに限ります。"
+          note: "ブロックの並べ替えを除き一意。一般化固有空間 $\\ker(\\mathbf{A}-\\lambda\\mathbf{I})^k$ に基づいて構成され、対角化可能なのはすべてのジョルダン細胞のサイズが 1 のときに限る"
         },
         {
           name: "最小多項式と行列指数関数",
           tex: "\\frac{d\\mathbf{x}}{dt} = \\mathbf{A}\\mathbf{x} \\implies \\mathbf{x}(t) = e^{t\\mathbf{A}}\\mathbf{x}(0), \\qquad e^{t\\mathbf{A}} = \\sum_{k=0}^{\\infty} \\frac{t^k}{k!}\\mathbf{A}^k",
-          note: "ジョルダン細胞 $J = \\lambda\\mathbf{I} + \\mathbf{N}$（$\\mathbf{N}$ は冪零行列）に対し $e^{tJ} = e^{\\lambda t}(\\mathbf{I} + t\\mathbf{N} + \\frac{t^2}{2!}\\mathbf{N}^2 + \\dots)$ と有限和で厳密に計算でき、共振項 $t e^{\\lambda t}$ が自然に現れます。"
+          note: "ジョルダン細胞 $J = \\lambda\\mathbf{I} + \\mathbf{N}$（$\\mathbf{N}$ は冪零行列）に対し $e^{tJ} = e^{\\lambda t}(\\mathbf{I} + t\\mathbf{N} + \\frac{t^2}{2!}\\mathbf{N}^2 + \\dots)$ と有限和で厳密に計算でき、共振項 $t e^{\\lambda t}$ が自然に現れる"
         },
         {
           name: "双対空間とテンソル積の入口",
           tex: "V^* = \\mathrm{Hom}(V, \\mathbb{K}), \\qquad \\varphi_i(\\mathbf{e}_j) = \\delta_{ij}, \\qquad T: \\underbrace{V^* \\times \\dots \\times V^*}_{p} \\times \\underbrace{V \\times \\dots \\times V}_{q} \\to \\mathbb{K}",
-          note: "行ベクトルは列ベクトルに作用してスカラーを返す「双対ベクトル（コベクトル）」です。$(p, q)$ 型テンソルとは基底の取り方に依存しない多重線形写像であり、スカラー・ベクトル・行列・内積をすべて統一します。"
+          note: "行ベクトルは列ベクトルに作用してスカラーを返す「双対ベクトル（コベクトル）」。$(p, q)$ 型テンソルとは基底の取り方に依存しない多重線形写像であり、スカラー・ベクトル・行列・内積をすべて統一する"
         }
       ],
       workedExample: {
@@ -493,17 +493,17 @@
         {
           name: "主成分分析（PCA）と共分散行列のスペクトル分解",
           tex: "\\boldsymbol{\\Sigma} = \\frac{1}{n-1}\\mathbf{X}_c^\\top\\mathbf{X}_c = \\mathbf{V}\\boldsymbol{\\Lambda}\\mathbf{V}^\\top, \\qquad \\text{第1主成分方向 }\\mathbf{v}_1 = \\arg\\max_{\\|\\mathbf{v}\\|=1} \\mathbf{v}^\\top\\boldsymbol{\\Sigma}\\mathbf{v}",
-          note: "データの分散を最大化する直交軸が共分散行列の固有ベクトルであり、固有値がその軸の分散（情報量）に一致します。中心化データ行列 $\\mathbf{X}_c$ の SVD からも直接求まります。"
+          note: "データの分散を最大化する直交軸が共分散行列の固有ベクトルであり、固有値がその軸の分散（情報量）に一致する。中心化データ行列 $\\mathbf{X}_c$ の SVD からも直接求まる"
         },
         {
           name: "深層学習・Attention・LoRA（低ランク適応）",
           tex: "\\mathrm{Attention}(\\mathbf{Q},\\mathbf{K},\\mathbf{V}) = \\mathrm{softmax}\\!\\left(\\frac{\\mathbf{Q}\\mathbf{K}^\\top}{\\sqrt{d_k}}\\right)\\mathbf{V}, \\qquad \\mathbf{W}' = \\mathbf{W}_0 + \\mathbf{B}\\mathbf{A}\\;(r \\ll d)",
-          note: "Transformer の自己注意機構は内積による類似度行列と重み付き線形結合です。さらに LoRA は巨大重み行列の更新分 $\\Delta\\mathbf{W}$ を低ランク積 $\\mathbf{B}\\mathbf{A}$ に制限することでパラメータ数を数百分の一へ劇的に削減します。"
+          note: "Transformer の自己注意機構は内積による類似度行列と重み付き線形結合。さらに LoRA は巨大重み行列の更新分 $\\Delta\\mathbf{W}$ を低ランク積 $\\mathbf{B}\\mathbf{A}$ に制限することでパラメータ数を数百分の一へ劇的に削減する"
         },
         {
           name: "PageRank・3D同次座標・量子力学の統一",
           tex: "\\mathbf{p} = \\mathbf{G}\\mathbf{p}\\;(\\lambda=1\\text{の固有ベクトル}), \\quad \\mathbf{T} = \\begin{pmatrix} \\mathbf{R} & \\mathbf{t} \\\\ \\mathbf{0}^\\top & 1 \\end{pmatrix}, \\quad \\hat{H}|\\psi\\rangle = E|\\psi\\rangle",
-          note: "Webページの重要度（PageRank）は確率遷移行列の最大固有値 1 の固有ベクトル（ペロン＝フロベニウスの定理）。3D CGでは平行移動まで行列積に組み込む $4\\times 4$ 同次座標を使い、量子力学では測定値がエルミート演算子の固有値として現れます。"
+          note: "Webページの重要度（PageRank）は確率遷移行列の最大固有値 1 の固有ベクトル（ペロン＝フロベニウスの定理）。3D CGでは平行移動まで行列積に組み込む $4\\times 4$ 同次座標を使い、量子力学では測定値がエルミート演算子の固有値として現れる"
         }
       ],
       workedExample: {
@@ -698,7 +698,7 @@
     {
       myth: "誤解 04 · 零ベクトルと固有値 0 の混同",
       title: "固有値 0 は許されるが、固有ベクトルに零ベクトルは禁止",
-      desc: "$\\mathbf{A}\\mathbf{0} = \\lambda\\mathbf{0}$ はどんな $\\lambda$ でも自明に成り立つため、$\\mathbf{v}\\neq\\mathbf{0}$ を定義に課します。一方、固有値 $\\lambda = 0$ は立派な固有値であり、「$\\mathbf{A}$ が特異である（$\\ker\\mathbf{A}\\neq\\{\\mathbf{0}\\}$）」という重大情報を告げます。",
+      desc: "$\\mathbf{A}\\mathbf{0} = \\lambda\\mathbf{0}$ はどんな $\\lambda$ でも自明に成り立つため、$\\mathbf{v}\\neq\\mathbf{0}$ を定義に課す。一方、固有値 $\\lambda = 0$ は立派な固有値であり、「$\\mathbf{A}$ が特異である（$\\ker\\mathbf{A}\\neq\\{\\mathbf{0}\\}$）」という重大情報を告げる",
       counter: "例：射影行列 $\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$ は非零ベクトル $(0,1)^\\top$ に対して固有値 $\\lambda=0$ を持つ。"
     },
     {
@@ -801,7 +801,7 @@
         "$5$"
       ],
       answer: 1,
-      explanation: "次元定理（Rank–Nullity Theorem）より $\\mathrm{rank}(\\mathbf{A}) + \\dim\\ker(\\mathbf{A}) = n$（列数）。ここでは $n = 5$ なので $\\dim\\ker(\\mathbf{A}) = 5 - 3 = 2$ です。"
+      explanation: "次元定理（Rank–Nullity Theorem）より $\\mathrm{rank}(\\mathbf{A}) + \\dim\\ker(\\mathbf{A}) = n$（列数）。ここでは $n = 5$ なので $\\dim\\ker(\\mathbf{A}) = 5 - 3 = 2$"
     },
     {
       id: "q07",
@@ -997,7 +997,7 @@
         "$\\mathrm{rank}(\\mathbf{A}\\mathbf{B}) = \\max(\\mathrm{rank}\\,\\mathbf{A}, \\mathrm{rank}\\,\\mathbf{B})$"
       ],
       answer: 0,
-      explanation: "$\\mathbf{A}^\\top\\mathbf{A}\\mathbf{x}=\\mathbf{0} \\implies \\mathbf{x}^\\top\\mathbf{A}^\\top\\mathbf{A}\\mathbf{x} = \\|\\mathbf{A}\\mathbf{x}\\|^2 = 0 \\implies \\mathbf{A}\\mathbf{x}=\\mathbf{0}$ より $\\ker(\\mathbf{A}^\\top\\mathbf{A}) = \\ker(\\mathbf{A})$。次元定理から $\\mathrm{rank}(\\mathbf{A}^\\top\\mathbf{A}) = \\mathrm{rank}(\\mathbf{A})$ が常に成り立ちます。"
+      explanation: "$\\mathbf{A}^\\top\\mathbf{A}\\mathbf{x}=\\mathbf{0} \\implies \\mathbf{x}^\\top\\mathbf{A}^\\top\\mathbf{A}\\mathbf{x} = \\|\\mathbf{A}\\mathbf{x}\\|^2 = 0 \\implies \\mathbf{A}\\mathbf{x}=\\mathbf{0}$ より $\\ker(\\mathbf{A}^\\top\\mathbf{A}) = \\ker(\\mathbf{A})$。次元定理から $\\mathrm{rank}(\\mathbf{A}^\\top\\mathbf{A}) = \\mathrm{rank}(\\mathbf{A})$ が常に成り立つ"
     }
   ];
 
