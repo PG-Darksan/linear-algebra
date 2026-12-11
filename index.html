@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>線形代数アトラス — ベクトル・行列・固有値・SVDを直感と数式で</title>
-  <meta name="description" content="ベクトルと行列から固有値・対角化・特異値分解・ジョルダン標準形、PCAやLoRAなどの応用まで全12章で解説する学習サイト。線形変換・掃き出し法・3×3分解・最小二乗法・SVD画像圧縮の5つの実験室、20問の演習、48語の用語辞典つき" />
+  <meta name="description" content="ベクトルと行列から固有値・対角化・特異値分解・ジョルダン標準形、PCAやLoRAなどの応用まで全12章と全25本の解説動画で学べる学習サイト。線形変換・掃き出し法・3×3分解・最小二乗法・SVD画像圧縮の5つの実験室、20問の演習、48語の用語辞典つき" />
   <link rel="canonical" href="https://pg-darksan.github.io/linear-algebra/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="線形代数アトラス — ベクトル・行列・固有値・SVDを直感と数式で" />
-  <meta property="og:description" content="ベクトルと行列から固有値・対角化・特異値分解・ジョルダン標準形、PCAやLoRAなどの応用まで全12章で解説する学習サイト。線形変換・掃き出し法・3×3分解・最小二乗法・SVD画像圧縮の5つの実験室、20問の演習、48語の用語辞典つき" />
+  <meta property="og:description" content="ベクトルと行列から固有値・対角化・特異値分解・ジョルダン標準形、PCAやLoRAなどの応用まで全12章と全25本の解説動画で学べる学習サイト。線形変換・掃き出し法・3×3分解・最小二乗法・SVD画像圧縮の5つの実験室、20問の演習、48語の用語辞典つき" />
   <meta property="og:url" content="https://pg-darksan.github.io/linear-algebra/" />
   <meta property="og:site_name" content="線形代数アトラス" />
   <meta property="og:locale" content="ja_JP" />
@@ -16,7 +16,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"線形代数アトラス","alternateName":"Linear Algebra Atlas","url":"https://pg-darksan.github.io/linear-algebra/","description":"ベクトルと行列から固有値・対角化・特異値分解・ジョルダン標準形、PCAやLoRAなどの応用まで全12章で解説する学習サイト。線形変換・掃き出し法・3×3分解・最小二乗法・SVD画像圧縮の5つの実験室、20問の演習、48語の用語辞典つき","inLanguage":"ja"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"線形代数アトラス","alternateName":"Linear Algebra Atlas","url":"https://pg-darksan.github.io/linear-algebra/","description":"ベクトルと行列から固有値・対角化・特異値分解・ジョルダン標準形、PCAやLoRAなどの応用まで全12章と全25本の解説動画で学べる学習サイト。線形変換・掃き出し法・3×3分解・最小二乗法・SVD画像圧縮の5つの実験室、20問の演習、48語の用語辞典つき","inLanguage":"ja"}</script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
   <!-- Fonts: Shippori Mincho (Editorial Display), Noto Sans JP (Body), JetBrains Mono (Math/Numbers) -->
@@ -57,6 +57,7 @@
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="#videos">解説動画 (25本)</a>
         <a class="nav-link" href="#curriculum">全12章カリキュラム</a>
         <a class="nav-link" href="#labs">動く実験室</a>
         <a class="nav-link" href="#reference">定理・分解マップ</a>
@@ -119,13 +120,18 @@
           <p class="hero-kicker">COMPREHENSIVE LINEAR ALGEBRA COMPENDIUM</p>
           <h1 class="hero-title">空間が動く。<br />線形代数が、一本の線でつながる。</h1>
           <p class="hero-lead">
-            ベクトルと行列の幾何学的直感から、掃き出し法・行列式・抽象ベクトル空間・4つの基本部分空間・直交射影と最小二乗法・固有値とスペクトル定理・特異値分解（SVD）・ジョルダン標準形、そして機械学習や量子力学への応用まで。数式と動く実験室で網羅的に体系化しました。
+            ベクトルと行列の幾何学的直感から、掃き出し法・行列式・抽象ベクトル空間・4つの基本部分空間・直交射影と最小二乗法・固有値とスペクトル定理・特異値分解（SVD）・ジョルダン標準形、そして機械学習や量子力学への応用まで。数式・全25本の解説動画・動く実験室で網羅的に体系化。
           </p>
           <div class="hero-cta-row">
-            <a class="btn btn-primary" href="#curriculum">第1章から体系的に学ぶ</a>
-            <a class="btn btn-secondary" href="#labs">動く実験室を触ってみる</a>
+            <a class="btn btn-primary" href="#videos">▶ 解説動画 (25本) を見る</a>
+            <a class="btn btn-secondary" href="#curriculum">第1章から学ぶ</a>
+            <a class="btn btn-secondary" href="#labs">動く実験室を触る</a>
           </div>
           <div class="hero-metrics">
+            <div class="hero-metric">
+              <span class="hero-metric-num">25本</span>
+              <span class="hero-metric-label">HDアニメーション動画</span>
+            </div>
             <div class="hero-metric">
               <span class="hero-metric-num">12章</span>
               <span class="hero-metric-label">基礎〜SVD・AI応用</span>
@@ -160,6 +166,92 @@
             <button type="button" class="preset-pill" data-hero-preset="shear">せん断</button>
             <button type="button" class="preset-pill" data-hero-preset="reflect">鏡映 (反転)</button>
             <button type="button" class="preset-pill" data-hero-preset="singular">特異 (det=0)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 0: Featured Explainer Video Theater (All 25 HD Videos) -->
+    <section class="section section-alt video-theater-section" id="videos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">HD MOTION EXPLAINERS · ALL 25 VIDEOS</p>
+            <h2 class="section-title">動く図解で一気に掴む「線形代数 解説動画シアター」</h2>
+            <p class="section-desc">
+              全12章の核心・5つの実験室・正則行列の12同値定理・7大行列分解・6大トラップを網羅した全25本のHDアニメーション動画。ここから連続視聴できるほか、各章の解説シート・各実験室・定理マップ内にも関連動画を配置
+            </p>
+          </div>
+        </div>
+
+        <div class="video-theater-shell">
+          <div class="stage-tabs" id="theater-cat-tabs" role="tablist" aria-label="動画カテゴリ絞り込み">
+            <button type="button" class="stage-tab is-active" data-vcat="all">すべて（全25本）</button>
+            <button type="button" class="stage-tab" data-vcat="overview">全体導入 (1)</button>
+            <button type="button" class="stage-tab" data-vcat="stage-1">Stage I · 基礎と幾何 (5)</button>
+            <button type="button" class="stage-tab" data-vcat="stage-2">Stage II · 行列式・空間 (4)</button>
+            <button type="button" class="stage-tab" data-vcat="stage-3">Stage III · 直交・固有値 (6)</button>
+            <button type="button" class="stage-tab" data-vcat="stage-4">Stage IV · SVD・AI応用 (6)</button>
+            <button type="button" class="stage-tab" data-vcat="stage-5">定理・分解・総復習 (3)</button>
+          </div>
+
+          <div class="video-theater-layout">
+            <div>
+              <div class="video-stage" id="theater-stage">
+                <video id="theater-video" playsinline preload="none" poster="./videos/posters/00-linear-algebra-overview.jpg">
+                  <source src="./videos/00-linear-algebra-overview.mp4" type="video/mp4" />
+                </video>
+                <button type="button" class="video-play-cover" id="theater-play-cover" aria-label="動画を再生">
+                  <span class="video-play-circle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                  </span>
+                </button>
+                <span class="video-duration-badge" id="theater-duration">0:28</span>
+                <a class="video-outro-pill" id="theater-outro-pill" href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer" hidden>
+                  <img src="./assets/hisator-logo.png" width="22" height="22" alt="" aria-hidden="true" />
+                  <span>HisatorNotebook 公式サイトへ ↗</span>
+                </a>
+                <div class="video-end-ad" id="theater-end-ad" hidden>
+                  <div class="video-end-ad-body">
+                    <img class="video-end-ad-icon" src="./assets/hisator-logo.png" width="64" height="64" alt="HisatorNotebook" decoding="async" />
+                    <div class="video-end-ad-copy">
+                      <span class="video-end-ad-badge">PR · 広告</span>
+                      <h4>HisatorNotebook</h4>
+                      <p>マインドマップ・ノート・PDF・AI を 1 つのアプリに</p>
+                    </div>
+                  </div>
+                  <div class="video-end-ad-actions">
+                    <a class="video-end-ad-cta" href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">公式サイトへ ↗</a>
+                    <button type="button" class="video-end-ad-replay" id="theater-replay-btn">↻ もう一度見る</button>
+                    <button type="button" class="video-end-ad-replay" id="theater-end-next-btn">次の動画へ →</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="theater-meta">
+                <div class="theater-meta-head">
+                  <span class="chapter-num-badge" id="theater-meta-tag">VIDEO 00 · 全体導入</span>
+                  <span class="theater-meta-formula mono" id="theater-meta-formula">Ax = b  |  Av = λv  |  A = U Σ Vᵀ</span>
+                </div>
+                <h3 class="theater-meta-title" id="theater-meta-title">線形代数の全体像：空間変換から固有値・SVD・AIまで</h3>
+                <p class="theater-meta-desc" id="theater-meta-desc">ベクトルと行列の幾何学的直感から、掃き出し法・行列式・固有値・SVD・現代AI応用まで全12章のつながりを俯瞰。</p>
+                <div class="theater-controls-row">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="theater-prev-btn">← 前の動画</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="theater-next-btn">次の動画 →</button>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="theater-jump-chapter">関連する章・セクションを開く ↓</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="theater-playlist-panel">
+              <div class="theater-playlist-head">
+                <span id="theater-playlist-count">全 25 本のプレイリスト</span>
+                <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">各 0:28 HD</span>
+              </div>
+              <div class="theater-playlist" id="theater-playlist" role="list"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -321,6 +413,7 @@
               </div>
             </div>
           </div>
+          <div class="inline-videos" data-video-lab="lab-2d"></div>
         </div>
 
         <!-- Lab 2: Step-by-Step RREF Exact Rational Calculator -->
@@ -385,6 +478,7 @@
               </div>
             </div>
           </div>
+          <div class="inline-videos" data-video-lab="lab-rref"></div>
         </div>
 
         <!-- Lab 3: 3x3 Comprehensive Matrix Analyzer & Decomposition Calculator -->
@@ -444,6 +538,7 @@
               </div>
             </div>
           </div>
+          <div class="inline-videos" data-video-lab="lab-calc3"></div>
         </div>
 
         <!-- Lab 4: Least Squares & 2D PCA Interactive Canvas -->
@@ -505,6 +600,7 @@
               <div class="readout-grid" id="lspca-readout"></div>
             </div>
           </div>
+          <div class="inline-videos" data-video-lab="lab-ls-pca"></div>
         </div>
 
         <!-- Lab 5: SVD Low-Rank Approximation & Image Compression -->
@@ -565,6 +661,7 @@
               <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-warm);"></span>打切りランク k の境界</span>
             </div>
           </div>
+          <div class="inline-videos" data-video-lab="lab-svd"></div>
         </div>
       </div>
     </section>
@@ -619,6 +716,9 @@
         <!-- 6 Classic Pitfalls -->
         <h3 style="font-size:1.28rem;margin-bottom:14px;">線形代数で陥りやすい 6つの罠と反例</h3>
         <div class="pitfalls-grid" id="pitfalls-grid"></div>
+
+        <!-- Reference Explainer Videos (12 Conditions, 7 Decompositions, 6 Pitfalls) -->
+        <div class="inline-videos" data-video-group="reference"></div>
       </div>
     </section>
 
@@ -634,6 +734,9 @@
             </p>
           </div>
         </div>
+
+        <!-- Quiz Prep Explainer Video -->
+        <div class="inline-videos" data-video-group="quiz" style="margin-top:0;margin-bottom:28px;"></div>
 
         <div class="quiz-glossary-tabs" role="tablist" aria-label="クイズと用語辞典の切替">
           <button type="button" class="qg-tab is-active" data-qg-tab="quiz">実戦演習クイズ (20問)</button>
@@ -730,6 +833,7 @@
         <div>
           <h3 class="footer-links-title">クイックリンク</h3>
           <ul class="footer-links">
+            <li><a href="#videos">解説動画シアター (25本)</a></li>
             <li><a href="#curriculum">全12章カリキュラム</a></li>
             <li><a href="#labs">動く実験室 (5ラボ)</a></li>
             <li><a href="#reference">正則行列の同値定理</a></li>
