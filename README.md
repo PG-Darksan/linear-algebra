@@ -2,7 +2,7 @@
 
 ベクトル・行列・線形写像・掃き出し法・行列式・抽象ベクトル空間・4つの基本部分空間・直交射影と最小二乗法・固有値と対角化・スペクトル定理・特異値分解（SVD）・ジョルダン標準形・現代応用（PCA / Transformer・LoRA / PageRank / 3D CG / 量子力学）までを網羅的に学べる静的Webサイトです。
 
-- **公開URL**: https://pg-darksan.github.io/linear-algebra/
+- **公開URL**: https://linear-algebra.hisator-notebook.com/
 - **構成**: ビルド不要の純粋な HTML / Vanilla CSS / Vanilla JavaScript + KaTeX
 
 ## 主な機能
