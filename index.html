@@ -119,11 +119,11 @@
           <p class="hero-kicker">COMPREHENSIVE LINEAR ALGEBRA COMPENDIUM</p>
           <h1 class="hero-title">空間が動く。<br />線形代数が、一本の線でつながる。</h1>
           <p class="hero-lead">
-            ベクトルと行列の幾何学的直感から、掃き出し法・行列式・抽象ベクトル空間・4つの基本部分空間・直交射影と最小二乗法・固有値とスペクトル定理・特異値分解（SVD）・ジョルダン標準形、そして機械学習や量子力学への応用まで。数式と動く実験室で網羅的に体系化しました。
+            ベクトルと行列の幾何学的直感から、掃き出し法・行列式・抽象ベクトル空間・4つの基本部分空間・直交射影と最小二乗法・固有値とスペクトル定理・特異値分解（SVD）・ジョルダン標準形、機械学習や量子力学への応用まで。数式と動く実験室で体系化。
           </p>
           <div class="hero-cta-row">
-            <a class="btn btn-primary" href="#curriculum">第1章から体系的に学ぶ</a>
-            <a class="btn btn-secondary" href="#labs">動く実験室を触ってみる</a>
+            <a class="btn btn-primary" href="#curriculum">第1章から学ぶ</a>
+            <a class="btn btn-secondary" href="#labs">動く実験室を試す</a>
           </div>
           <div class="hero-metrics">
             <div class="hero-metric">
@@ -173,7 +173,7 @@
             <p class="section-eyebrow">CURRICULUM · STAGE I – IV</p>
             <h2 class="section-title">全12章 体系カリキュラム</h2>
             <p class="section-desc">
-              大学初年次の基礎から大学院・データサイエンスの実践理論までを4ステージに整理。各章に「直感イメージ・厳密な定義と定理・具体的計算例・つまずきポイント」を収録
+              大学初年次の基礎から大学院・データサイエンスの理論までを4ステージに整理。各章に「直感・定義と定理・計算例・つまずきポイント」を収録
             </p>
           </div>
 
@@ -209,7 +209,7 @@
             <p class="section-eyebrow">INTERACTIVE MATHEMATICAL LABORATORIES</p>
             <h2 class="section-title">動く線形代数実験室（全5ラボ）</h2>
             <p class="section-desc">
-              基底ベクトルのドラッグ、分数での掃き出し法の1手ごとの実行、データ点による最小二乗射影とPCA主成分軸の確認、描いた図形のSVD低ランク圧縮ができる
+              基底ベクトルのドラッグ、分数による掃き出し法の逐次実行、最小二乗射影とPCA主成分軸の比較、手描き図形のSVD低ランク圧縮
             </p>
           </div>
         </div>
@@ -238,7 +238,7 @@
             <div>
               <h3>Lab 01 · 2D 線形変換 ＆ 固有ベクトル・SVD スタジオ</h3>
               <p>
-                キャンバス上の青い矢印（$\mathbf{A}\mathbf{e}_1$）や朱色の矢印（$\mathbf{A}\mathbf{e}_2$）を<strong>直接ドラッグ</strong>するか、行列成分を編集してください。単位正方形の面積変化（$\det$）、回転せず伸び縮みする固有方向、単位円が楕円へ移る SVD 主軸を同時に観察できます。
+                青い矢印（$\mathbf{A}\mathbf{e}_1$）・朱色の矢印（$\mathbf{A}\mathbf{e}_2$）を<strong>直接ドラッグ</strong>、または行列成分を編集。単位正方形の面積変化（$\det$）、回転せず伸縮する固有方向、単位円が楕円へ移る SVD 主軸を同時に見る。
               </p>
             </div>
             <button type="button" class="btn btn-primary btn-sm" id="lab2d-anim-btn">▶ 変形をアニメーション再生</button>
@@ -329,7 +329,7 @@
             <div>
               <h3>Lab 02 · 掃き出し法（ガウス・ジョルダン消去法）ステップ計算機</h3>
               <p>
-                連立一次方程式の拡大係数行列 $[\mathbf{A}\mid\mathbf{b}]$ を<strong>厳密な有理数（分数）演算</strong>で1手ずつ行簡約階段行列（RREF）へ変形します。分数（例: <code>1/2</code>）も直接入力できます。
+                連立一次方程式の拡大係数行列 $[\mathbf{A}\mid\mathbf{b}]$ を<strong>厳密な有理数（分数）演算</strong>で1手ずつ行簡約階段行列（RREF）へ変形する。分数（例: <code>1/2</code>）も入力できる。
               </p>
             </div>
             <div class="preset-row">
@@ -348,7 +348,7 @@
                   <div class="matrix-bracket cols-4" id="rref-input-grid"></div>
                 </div>
                 <p style="font-size:0.78rem;color:var(--text-muted);text-align:center;margin-top:8px;">
-                  値を変更してフォーカスを外すと即座に全ステップを再計算します。
+                  値を変えてフォーカスを外すと全ステップを再計算。
                 </p>
               </div>
 
@@ -452,7 +452,7 @@
             <div>
               <h3>Lab 04 · 最小二乗法（直交射影）＆ 主成分分析（PCA）実験室</h3>
               <p>
-                キャンバス上を<strong>クリックしてデータ点を自由に追加</strong>（既存の点をクリックすると削除）できます。「最小二乗法」の垂直残差最小化と、「PCA」の共分散行列の固有ベクトル（分散最大軸・直交射影）の違いを体感してください。
+                キャンバスを<strong>クリックしてデータ点を追加</strong>（既存の点はクリックで削除）。最小二乗法の垂直残差最小化と、PCA の共分散行列の固有ベクトル（分散最大軸・直交射影）の違いを比べる。
               </p>
             </div>
             <div class="imt-mode-switch" role="group" aria-label="解析モード選択">
@@ -513,7 +513,7 @@
             <div>
               <h3>Lab 05 · 特異値分解（SVD）低ランク近似 ＆ 画像圧縮シミュレーター</h3>
               <p>
-                $32\times 32$ の画像行列をブラウザ内でリアルタイムに $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ へ分解し、上位 $k$ 個の特異値だけで再構成します。左の「元行列」キャンバスは<strong>マウスや指で直接お絵描き</strong>でき（Shift＋ドラッグで消去）、描いた瞬間に SVD が再計算されます。
+                $32\times 32$ の画像行列をブラウザ内で $\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ へ分解し、上位 $k$ 個の特異値だけで再構成する。左の「元行列」キャンバスは<strong>マウスや指で描ける</strong>（Shift＋ドラッグで消去）。描くたびに SVD を再計算。
               </p>
             </div>
             <div class="preset-row">
@@ -577,7 +577,7 @@
             <p class="section-eyebrow">UNIFIED THEOREM MAP &amp; DECOMPOSITIONS</p>
             <h2 class="section-title">正則行列の同値定理・行列分解マップ・よくある罠</h2>
             <p class="section-desc">
-              「正則行列の12の同値条件」、実務で必須の「7大行列分解」の使い分け、試験・実装で陥りやすい6つの罠をまとめる
+              正則行列の12の同値条件、7大行列分解の使い分け、試験・実装で陥りやすい6つの罠
             </p>
           </div>
         </div>
@@ -588,7 +588,7 @@
             <div>
               <h3 style="font-size:1.25rem;margin-bottom:4px;">正則行列の同値定理（Invertible Matrix Theorem · 全12条件）</h3>
               <p style="font-size:0.88rem;color:var(--text-secondary);">
-                $n\times n$ 正方行列 $\mathbf{A}$ に対し、以下の12命題は<strong>すべて完全に同値</strong>（1つ成り立てば残り11個も自動的に真）です。スイッチで「特異行列（否定側）」も切り替えられます。
+                $n\times n$ 正方行列 $\mathbf{A}$ について、以下の12命題は<strong>すべて同値</strong>（1つ成り立てば残り11個も真）。スイッチで「特異行列（否定側）」に切り替えられる。
               </p>
             </div>
             <div class="imt-mode-switch" role="group" aria-label="正則・特異の切替">
@@ -630,7 +630,7 @@
             <p class="section-eyebrow">PRACTICE &amp; LEXICON</p>
             <h2 class="section-title">実戦演習クイズ（20問）＆ 用語・公式辞典（48語）</h2>
             <p class="section-desc">
-              基礎・標準・応用（証明の核心）の3段階20問の演習と、数式付き用語辞典
+              基礎・標準・応用（証明の核心）の3段階演習と数式付き用語辞典
             </p>
           </div>
         </div>
@@ -723,7 +723,7 @@
             </span>
           </a>
           <p>
-            ベクトル・行列・掃き出し法・行列式・抽象ベクトル空間・直交射影・固有値・スペクトル定理・SVD・ジョルダン標準形・現代AI応用を、数式と実験室で学べるオープン学習サイト
+            ベクトル・行列から固有値・SVD・ジョルダン標準形・現代AI応用まで、数式と実験室で学ぶオープン学習サイト
           </p>
         </div>
 
@@ -761,7 +761,7 @@
             </div>
           </div>
           <p class="visitor-note">
-            同一ブラウザからのアクセスは1日1回まで全体カウントに加算されます（Abacus API によるリアルタイム集計）。
+            同一ブラウザからのアクセスは1日1回まで全体カウントに加算（Abacus API でリアルタイム集計）。
           </p>
         </div>
       </div>
