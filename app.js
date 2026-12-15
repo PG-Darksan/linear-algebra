@@ -1015,7 +1015,7 @@
 
       results.innerHTML = "";
       if (matched.length === 0) {
-        results.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.88rem;">該当する動画・章・定理・用語が見つかりませんでした。</div>`;
+        results.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.88rem;">該当する動画・章・定理・用語なし</div>`;
         return;
       }
       matched.forEach((item) => {

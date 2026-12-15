@@ -218,7 +218,7 @@
           "各基底ベクトルに微分作用素 $D$ を適用する：$D(1) = 0,\\; D(x) = 1,\\; D(x^2) = 2x$。",
           "結果を基底 $\\{1, x, x^2\\}$ の座標ベクトルで書く：$[D(1)]=(0,0,0)^\\top,\\; [D(x)]=(1,0,0)^\\top,\\; [D(x^2)]=(0,2,0)^\\top$。",
           "これらを列に並べると表現行列 $\\mathbf{D} = \\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$ を得る。",
-          "実際 $p(x) = a + bx + cx^2$ の座標 $(a,b,c)^\\top$ に $\\mathbf{D}$ を掛けると $(b, 2c, 0)^\\top$ すなわち $b + 2cx = p'(x)$ と完全に一致する！"
+          "実際 $p(x) = a + bx + cx^2$ の座標 $(a,b,c)^\\top$ に $\\mathbf{D}$ を掛けると $(b, 2c, 0)^\\top$ すなわち $b + 2cx = p'(x)$ と一致する"
         ]
       },
       pitfall:
@@ -283,7 +283,7 @@
         {
           name: "グラム・シュミットの直交化法と QR 分解",
           tex: "\\mathbf{u}_k = \\mathbf{a}_k - \\sum_{j=1}^{k-1}\\frac{\\langle \\mathbf{a}_k, \\mathbf{q}_j\\rangle}{\\langle \\mathbf{q}_j, \\mathbf{q}_j\\rangle}\\mathbf{q}_j, \\quad \\mathbf{q}_k = \\frac{\\mathbf{u}_k}{\\|\\mathbf{u}_k\\|}, \\qquad \\mathbf{A} = \\mathbf{Q}\\mathbf{R}",
-          note: "一次独立な列ベクトルから順に既存の直交成分を引き去って正規直交基底 $\\mathbf{Q}$ を作り、係数を上三角行列 $\\mathbf{R}$ にまとめます。"
+          note: "一次独立な列ベクトルから順に既存の直交成分を引いて正規直交基底 $\\mathbf{Q}$ を作り、係数を上三角行列 $\\mathbf{R}$ にまとめる"
         },
         {
           name: "部分空間への直交射影行列",
@@ -335,7 +335,7 @@
         {
           name: "ケーリー＝ハミルトンの定理",
           tex: "p(\\mathbf{A}) = \\mathbf{O} \\qquad \\bigl(p(\\lambda) = \\det(\\lambda\\mathbf{I} - \\mathbf{A})\\bigr)",
-          note: "あらゆる正方行列は自分自身の固有方程式を満たします。高次の行列べき乗や逆行列を低次の多項式へ次数下げする強力な道具です。"
+          note: "すべての正方行列は自身の固有方程式を満たす。高次の行列べき乗や逆行列を低次の多項式へ次数下げできる"
         }
       ],
       workedExample: {
@@ -372,7 +372,7 @@
         {
           name: "二次形式と主軸変換",
           tex: "Q(\\mathbf{x}) = \\mathbf{x}^\\top\\mathbf{A}\\mathbf{x} = \\sum_{i=1}^n \\lambda_i y_i^2 \\qquad (\\mathbf{y} = \\mathbf{Q}^\\top\\mathbf{x})",
-          note: "交差項 $x_i x_j$ を含む二次曲面（楕円体・双曲面）も、固有ベクトル方向へ座標軸を回転するだけで交差項が消え、曲面の形状（椀型・鞍型）が固有値の符号だけで決まります。"
+          note: "交差項 $x_i x_j$ を含む二次曲面（楕円体・双曲面）も、固有ベクトル方向へ座標軸を回転すれば交差項が消え、形状（椀型・鞍型）は固有値の符号だけで決まる"
         },
         {
           name: "正定値行列の同値条件とレイリー商",
@@ -414,7 +414,7 @@
         {
           name: "エッカート＝ヤング＝ミルスキーの定理（最適低ランク近似）",
           tex: "\\mathbf{A}_k = \\sum_{i=1}^{k} \\sigma_i \\mathbf{u}_i \\mathbf{v}_i^\\top = \\arg\\min_{\\mathrm{rank}(\\mathbf{B})\\le k} \\|\\mathbf{A} - \\mathbf{B}\\|_F",
-          note: "大きい上位 $k$ 個の特異値だけを残した打切りSVD $\\mathbf{A}_k$ が、ランク $k$ 以下のすべての行列の中でフロベニウスノルム・スペクトルノルムともに<strong>最良近似</strong>を与えます（画像圧縮・推薦システム・ノイズ除去・LoRAの数学的基盤）。"
+          note: "大きい上位 $k$ 個の特異値だけを残した打切りSVD $\\mathbf{A}_k$ は、ランク $k$ 以下のすべての行列の中でフロベニウスノルム・スペクトルノルムともに<strong>最良近似</strong>（画像圧縮・推薦システム・ノイズ除去・LoRAの数学的基盤）"
         },
         {
           name: "ムーア＝ペンローズ疑似逆行列と条件数",
@@ -498,7 +498,7 @@
         {
           name: "深層学習・Attention・LoRA（低ランク適応）",
           tex: "\\mathrm{Attention}(\\mathbf{Q},\\mathbf{K},\\mathbf{V}) = \\mathrm{softmax}\\!\\left(\\frac{\\mathbf{Q}\\mathbf{K}^\\top}{\\sqrt{d_k}}\\right)\\mathbf{V}, \\qquad \\mathbf{W}' = \\mathbf{W}_0 + \\mathbf{B}\\mathbf{A}\\;(r \\ll d)",
-          note: "Transformer の自己注意機構は内積による類似度行列と重み付き線形結合。さらに LoRA は巨大重み行列の更新分 $\\Delta\\mathbf{W}$ を低ランク積 $\\mathbf{B}\\mathbf{A}$ に制限することでパラメータ数を数百分の一へ劇的に削減する"
+          note: "Transformer の自己注意機構は内積による類似度行列と重み付き線形結合。さらに LoRA は巨大重み行列の更新分 $\\Delta\\mathbf{W}$ を低ランク積 $\\mathbf{B}\\mathbf{A}$ に制限することでパラメータ数を数百分の一へ削減する"
         },
         {
           name: "PageRank・3D同次座標・量子力学の統一",

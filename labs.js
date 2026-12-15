@@ -784,14 +784,14 @@
         return s;
       });
       if (!res.isSymmetric) {
-        eigLines.push("※ 非対称行列のため3次特性方程式の厳密解\n  （実根／共役複素根）を表示しています");
+        eigLines.push("※ 非対称行列：3次特性方程式の厳密解\n  （実根／共役複素根）を表示");
       }
       $("#calc3-eigen-pre").textContent = eigLines.join("\n");
 
       // Inverse
       $("#calc3-inv-pre").textContent = res.inverse
         ? E.formatMatrixText(res.inverse, 4)
-        : "det(A) = 0 のため逆行列 A⁻¹ は存在しません（特異行列）。";
+        : "det(A) = 0 のため逆行列 A⁻¹ は存在しない（特異行列）。";
 
       // QR decomposition
       $("#calc3-q-pre").textContent =

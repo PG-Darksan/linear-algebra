@@ -130,8 +130,8 @@
         matrix: cloneFracMatrix(M),
         op: "初期行列（入力）",
         detail: isAugmented
-          ? "拡大係数行列 [A | b] から掃き出し法を開始します。"
-          : "与えられた行列から行基本変形を開始します。",
+          ? "拡大係数行列 [A | b] から掃き出し法を開始。"
+          : "与えられた行列から行基本変形を開始。",
         activeRows: [],
         pivots: []
       }
@@ -158,7 +158,7 @@
         steps.push({
           matrix: cloneFracMatrix(M),
           op: `R${pivotRow + 1} ↔ R${found + 1}`,
-          detail: `第 ${col + 1} 列のピボットを先頭に持ってくるため、第 ${pivotRow + 1} 行と第 ${found + 1} 行を入れ替えます。`,
+          detail: `第 ${col + 1} 列のピボットを上へ移すため、第 ${pivotRow + 1} 行と第 ${found + 1} 行を入れ替える。`,
           activeRows: [pivotRow, found],
           pivots: pivots.slice()
         });
@@ -173,7 +173,7 @@
         steps.push({
           matrix: cloneFracMatrix(M),
           op: `R${pivotRow + 1} ← ${formatRowOpScalar(scale)} · R${pivotRow + 1}`,
-          detail: `ピボット成分 (${pivVal.toString()}) を 1 に正規化します。`,
+          detail: `ピボット成分 (${pivVal.toString()}) を 1 に正規化。`,
           activeRows: [pivotRow],
           pivots: pivots.concat([[pivotRow, col]])
         });
@@ -194,7 +194,7 @@
         steps.push({
           matrix: cloneFracMatrix(M),
           op: `R${r + 1} ← R${r + 1} ${signStr} · R${pivotRow + 1}`,
-          detail: `第 ${pivotRow + 1} 行を使って第 ${r + 1} 行の第 ${col + 1} 列成分を 0 に消去します。`,
+          detail: `第 ${pivotRow + 1} 行で第 ${r + 1} 行の第 ${col + 1} 列成分を 0 に消去。`,
           activeRows: [r],
           pivots: pivots.slice()
         });
@@ -238,7 +238,7 @@
       if (inconsistent) {
         solutionType = "none";
         solutionLines = [
-          "0 = 非零 となる矛盾行が現れたため、連立一次方程式は解を持ちません（不能）。",
+          "0 = 非零 の矛盾行が現れたため、解なし（不能）。",
           `rank(A) = ${rankA} < rank([A | b]) = ${rankAug}（Rouché–Capelli の定理）`
         ];
       } else if (freeCols.length === 0) {
@@ -249,7 +249,7 @@
           vals.push(`x_${c + 1} = ${M[r][varCols].toString()}`);
         }
         solutionLines = [
-          "ただ1つの一意解が存在します（フル列ランク）。",
+          "一意解が存在（フル列ランク）。",
           vals.join(" ,   ")
         ];
       } else {
@@ -285,7 +285,7 @@
           }
         }
         solutionLines = [
-          `自由変数が ${freeCols.length} 個あるため、解は無限個存在します（解空間の次元 = ${freeCols.length}）。`,
+          `自由変数が ${freeCols.length} 個あるため解は無限個（解空間の次元 = ${freeCols.length}）。`,
           ...eqs
         ];
       }
